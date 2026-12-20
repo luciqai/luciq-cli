@@ -240,6 +240,12 @@ module Luciq
       app_version ["1.2.3"], platform ["ios","android"], group_name, key_metric,
       count, dissat_count, apdex, apdex_change, teams. Available filters vary by
       --metric; see the Luciq API docs for the full per-metric set.
+
+      Launches take start_reason, the Android reason the app process started:
+      alarm, backup, boot_complete, broadcast, content_provider, job, launcher,
+      launcher_recents, other, push, service, start_activity, or "" for a launch
+      that reported none. Android 15+ only; raw data only, so the last 56 days.
+        Example: --metric launch --filters '{"start_reason":["broadcast","job"]}'
     DESC
     QueryOptions.app(self)
     option :metric, type: :string, required: true, enum: GROUP_METRICS, desc: 'APM metric'
@@ -261,6 +267,13 @@ module Luciq
       app_version, platform ["ios","android"], device, os_version, country,
       carrier, radio, failure_name, failure_type, response_time_ms,
       custom_attributes, experiment. See the Luciq API docs for the full schema.
+
+      Launches take start_reason (the Android reason the app process started) as
+      a filter and as a dimensions pattern_key. Values: alarm, backup,
+      boot_complete, broadcast, content_provider, job, launcher, launcher_recents,
+      other, push, service, start_activity, or "" for a launch that reported none.
+      Android 15+ only; raw data only, so the last 56 days.
+        Example: --metric launch --views '[{"name":"dimensions","pattern_key":"start_reason"}]'
     DESC
     QueryOptions.app(self)
     option :metric, type: :string, required: true, enum: GROUP_METRICS, desc: 'APM metric'
@@ -284,6 +297,10 @@ module Luciq
       app_version, platform ["ios","android"], device, os_version, country,
       carrier, radio, failure_name, failure_type, response_time_ms,
       latency_percentile, experiment. See the Luciq API docs for the full schema.
+
+      Launch occurrences carry start_reason and take it as a filter, with the
+      values listed under `luciq apm group`. Android 15+ only; raw data only, so
+      the last 56 days.
     DESC
     QueryOptions.app(self)
     option :metric, type: :string, required: true, enum: METRICS, desc: 'APM metric'

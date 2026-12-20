@@ -228,6 +228,18 @@ luciq apm groups --slug my-app --mode production --metric network \
   --sort '{"by":"p95","direction":"desc"}'
 ```
 
+Launches carry `start_reason`, the Android reason the app process started:
+`alarm`, `backup`, `boot_complete`, `broadcast`, `content_provider`, `job`,
+`launcher`, `launcher_recents`, `other`, `push`, `service`, `start_activity`, or
+`""` for a launch that reported none. It's Android 15+ only and kept on raw data
+only, so queries cover the last 56 days. `groups`, `group` and `occurrence` take
+it in `--filters`, and `group` takes it as a dimensions `pattern_key`:
+
+```bash
+luciq apm group --slug my-app --mode production --metric launch --group-uuid <uuid> \
+  --views '[{"name":"dimensions","pattern_key":"start_reason"}]'
+```
+
 ### Reviews
 
 `luciq reviews list` — Flags: `--rating` (1–5), `--country`, `--os` (ios/android),
