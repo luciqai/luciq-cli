@@ -63,6 +63,25 @@ RSpec.describe Luciq::IssuesCLI do
         .to raise_error(SystemExit).and output(/Expected '--sort-by' to be one of .*; got loss/).to_stderr
     end
   end
+
+  describe 'list --tab' do
+    it 'accepts done and passes it on to the query' do
+      query = instance_double(Luciq::Commands::Query)
+      expect(Luciq::Commands::Query).to receive(:new)
+        .with(hash_including('tab' => 'done')).and_return(query)
+      expect(query).to receive(:issues_list)
+
+      expect { Luciq::CLI.start(%w[issues list --slug a --mode production --tab done]) }
+        .not_to raise_error
+    end
+
+    it 'rejects an unknown tab before any request' do
+      expect(Luciq::Commands::Query).not_to receive(:new)
+
+      expect { Luciq::CLI.start(%w[issues list --slug a --mode production --tab all]) }
+        .to raise_error(SystemExit).and output(/Expected '--tab' to be one of .*; got all/).to_stderr
+    end
+  end
 end
 
 RSpec.describe Luciq::BugsCLI do
