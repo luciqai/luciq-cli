@@ -256,7 +256,9 @@ Narrow with `--filters` (`date_ms`, `app_version`).
 
 `luciq issues list` — Issues across crashes, APM, AI, and bugs, ranked by Apdex
 impact. Flags: `--limit`, `--sort-by` (apdex_impact/issue_count/cost),
-`--sort-direction`, `--top-issues` (curated shortlist), `--pagination`
+`--sort-direction`, `--top-issues` (curated shortlist), `--tab`
+(ranked/needs_triage/done; omitted = open and in-progress issues of every
+type, so Done issues stay out), `--pagination`
 (per-source cursor tokens JSON). `--sort-by cost` ranks crashes and APM issues
 by cost and adds `went_wrong_sessions`, `criticality`, `cost` and
 `potential_loss` (in USD, an upper bound rather than money a fix gets back) to

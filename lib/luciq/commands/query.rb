@@ -141,9 +141,9 @@ module Luciq
 
       # --- Issues ------------------------------------------------------------
       def issues_list
-        top = { top_issues: @options[:top_issues] }.compact
+        extra = { top_issues: @options[:top_issues], tab: @options[:tab] }.compact
         execute('list_issues') do
-          base_args.merge({ limit: @options[:limit] }.compact, sort_dir_args, top)
+          base_args.merge({ limit: @options[:limit] }.compact, sort_dir_args, extra)
                    .merge(json_arg(:pagination, @options[:pagination]), filters_arg(raw_filters))
         end
       end

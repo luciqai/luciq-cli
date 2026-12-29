@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `--tab` on `luciq issues list` (`ranked`, `needs_triage` or `done`), to list one Inbox tab. Without it the list covers the open tabs together: open and in-progress issues of every type asked for.
 - `cost` value for `luciq issues list --sort-by`, to rank crashes and APM issues by cost. Each of them then carries `went_wrong_sessions`, `criticality`, `cost` and `potential_loss` (in USD) under `details`, and the response returns the app's `value_per_session`. Bugs and AI issues have no cost and sort as a cost of 0.
 - `user_event` value for `luciq apm funnel-events --event-type`, to list user events for funnels. Without `--event-type` only network and screen_loading events are returned.
 - `FORCE_RESTART` value for `luciq crashes list --type`, to list force restarts. The server lists them only when this value is given, and only on plans that include force restarts.
@@ -18,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `luciq issues list` no longer lists issues marked Done unless `--tab done` is given. The server applies this to every CLI version.
 - **Breaking:** `luciq crashes hangs` is removed. Use `luciq crashes list --type APP_HANG` to list app hangs.
 
 ### Changed

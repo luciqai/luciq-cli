@@ -432,8 +432,13 @@ module Luciq
     long_desc(<<~DESC, wrap: false)
       List issues across crashes, APM, AI, and bugs, ranked by Apdex impact.
 
+      Without --tab the list covers the Inbox's open tabs together: open and
+      in-progress issues of every type asked for. --tab ranked: crashes, ANRs,
+      OOMs, app hangs, force restarts and performance groups. --tab needs_triage:
+      non-fatals, bugs and AI issues. --tab done: closed issues of every type.
+
       Typed flags: --limit, --sort-by (apdex_impact/issue_count/cost),
-      --sort-direction, --top-issues (curated shortlist). --sort-by cost ranks
+      --sort-direction, --top-issues (curated shortlist), --tab. --sort-by cost ranks
       crashes and APM issues by cost and adds went_wrong_sessions, criticality,
       cost and potential_loss (USD, an upper bound) to their details; bugs and
       AI issues have no cost and sort as 0. --pagination is a JSON
@@ -454,6 +459,8 @@ module Luciq
     option :sort_by, type: :string, enum: %w[apdex_impact issue_count cost], desc: 'Sort field'
     option :sort_direction, type: :string, enum: %w[asc desc], desc: 'Sort direction'
     option :top_issues, type: :boolean, desc: 'Return a curated shortlist'
+    option :tab, type: :string, enum: %w[ranked needs_triage done],
+                 desc: 'One Inbox tab; omitted = open and in-progress issues of every type'
     option :pagination, type: :string, desc: 'Per-source cursor tokens JSON object'
     QueryOptions.raw_filters(self)
     def list

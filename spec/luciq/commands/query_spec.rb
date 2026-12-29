@@ -333,15 +333,15 @@ RSpec.describe Luciq::Commands::Query do
   end
 
   describe '#issues_list' do
-    it 'forwards sort, top_issues, --pagination JSON and --filters' do
+    it 'forwards sort, top_issues, tab, --pagination JSON and --filters' do
       options = { slug: 'a', mode: 'production', limit: 5, sort_by: 'apdex_impact',
-                  sort_direction: 'desc', top_issues: true,
+                  sort_direction: 'desc', top_issues: true, tab: 'done',
                   pagination: '{"bugs_pagination_token":3}', filters: '{"platform":["IOS"]}' }
 
       expect(client).to receive(:invoke_tool).with(
         'list_issues',
         hash_including(slug: 'a', mode: 'production', limit: 5, sort_by: 'apdex_impact',
-                       sort_direction: 'desc', top_issues: true,
+                       sort_direction: 'desc', top_issues: true, tab: 'done',
                        pagination: { 'bugs_pagination_token' => 3 },
                        filters: hash_including('platform' => ['IOS']))
       ).and_return({})
